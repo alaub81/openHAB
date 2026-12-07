@@ -9,7 +9,7 @@ from pathlib import Path
 
 from lint import ROOT, project_files
 
-IMAGE = "ghcr.io/renovatebot/renovate:44.252.8"
+IMAGE = "ghcr.io/renovatebot/renovate:44.264.1"
 
 
 def main():

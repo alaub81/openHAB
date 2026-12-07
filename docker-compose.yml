@@ -130,7 +130,7 @@ services:
 
   postgres:
     profiles: [grafana]
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     stop_grace_period: 1m
     volumes:

@@ -1,0 +1,12 @@
+# Temporary PostgreSQL 18 -> 19 migration override; never add to normal COMPOSE_FILE.
+# Load after all deployment files and use `run --rm --no-deps postgres` only.
+# Follow docs/postgres-major-upgrade.md before mounting an existing database.
+services:
+  postgres:
+    image: pgautoupgrade/pgautoupgrade:19-alpine
+    restart: "no"
+    environment:
+      PGAUTO_ONESHOT: "yes"
+      PGDATA: /var/lib/postgresql/19/docker
+    healthcheck:
+      disable: true

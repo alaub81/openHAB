@@ -12,6 +12,7 @@ installation details, reusable openHAB components, and maintenance.
 | [MQTT](mqtt.md) | Prepare passwords/certificates before startup; connect openHAB with TLS and a correctly formatted certificate pin |
 | [InfluxDB](influxdb.md) | Optional resource tuning, backup destination and manual backups |
 | [Grafana non-root migration](grafana-non-root-migration.md) | Back up an existing Grafana instance and prepare volume permissions |
+| [PostgreSQL 18 to 19 upgrade](postgres-major-upgrade.md) | One-shot pgautoupgrade override, cold and logical backups, verification and rollback |
 
 Manual verification records: [Standard stack](deployment.md#manual-first-setup-results),
 [Advanced](bridges.advanced.md#manual-advanced-test-results) and

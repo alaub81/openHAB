@@ -507,6 +507,9 @@ any local version overrides, project identity and host-specific mounts. Check
 database release and major-version migration requirements before changing image
 tags. The PostgreSQL 18 mount in
 this repository must not be applied blindly to older PostgreSQL installations.
+For the existing PostgreSQL 18 Alpine service, follow the
+[PostgreSQL 18 to 19 guide](postgres-major-upgrade.md) for a one-shot upgrade,
+backups and rollback. Its temporary override is never part of normal startup.
 
 After taking appropriate backups and reviewing the release/migration requirements:
 

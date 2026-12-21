@@ -1,4 +1,4 @@
 PyYAML==6.0.4
-ruff==0.17.6
-markdown-it-py==4.3.0
+ruff==0.17.8
+markdown-it-py==4.4.0
 mdurl==0.1.2

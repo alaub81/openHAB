@@ -1,6 +1,6 @@
 services:
   openhab:
-    image: openhab/openhab:5.2.5
+    image: openhab/openhab:5.3.0
     depends_on:
       influxdb:
         condition: service_healthy

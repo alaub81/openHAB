@@ -1,0 +1,7 @@
+// Inactive example: adapt the Item selection and strategies before enabling.
+Strategies {
+}
+
+Items {
+   *: strategy = everyUpdate, restoreOnStartup
+}

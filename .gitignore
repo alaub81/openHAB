@@ -7,6 +7,7 @@
 openhab_api_key
 /archive/
 data/openhab/conf/items/thermostat*.items
+/data/openhab/conf/persistence/influxdb.persist
 AGENTS.md
 /backups/
 /.lint-venv/

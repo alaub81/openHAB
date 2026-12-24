@@ -208,11 +208,15 @@ means the organization and `retentionPolicy` means the bucket. Leaving V1
 selected prevented writes during the manual test; changing it to V2 resolved
 the problem.
 
-Save the settings, then send a new Item update. A value already displayed in
-openHAB does not prove it was persisted. The included
-[`influxdb.persist`](../data/openhab/conf/persistence/influxdb.persist) applies
-`everyUpdate` and `restoreOnStartup` to all Items for this service; adapt the
-broad policy to your retention and write-volume requirements. A pre-existing
+Save the settings and configure persistence for the intended Items. The included
+[`influxdb.persist.example`](../data/openhab/conf/persistence/influxdb.persist.example)
+is inactive, so a fresh clone does not enable its broad policy. It illustrates
+`everyUpdate` and `restoreOnStartup` for all Items. Adapt the Item selection and
+strategies before copying it to `influxdb.persist`, or retain your existing
+persistence configuration. The active local file is ignored by Git.
+
+Send a new Item update and verify that it was persisted; a value already displayed
+in openHAB does not prove persistence. A pre-existing
 `services/influxdb.cfg` overrides UI settings; no such file is needed for this
 setup. See the [add-on configuration](https://www.openhab.org/addons/persistence/influxdb/#configuration).
 

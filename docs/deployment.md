@@ -148,8 +148,12 @@ existing deployment until its current IDs and mounts have been checked.
 Grafana uses its image-default non-root user. Existing root-based installations
 should follow the [Grafana migration guide](grafana-non-root-migration.md) before
 removing their user override. When enabling `mqtt`, complete
-[MQTT preparation](mqtt.md) before the broker's first startup because its password
-file and certificates are bind mounts.
+[MQTT preparation](mqtt.md) before the broker's first startup: create active
+`mosquitto.conf` and `mosquitto.passwd` from the inactive `.example` templates,
+point `password_file` at the active password file, replace the public credentials,
+and provide readable certificates. Keep existing working broker files during
+updates; the active files are ignored by Git. The configuration, password file
+and certificates are bind-mounted from the host.
 
 ## Connect the applications
 

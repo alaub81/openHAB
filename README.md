@@ -71,9 +71,12 @@ docker compose pull
 ```
 
 If enabling `mqtt`, complete the [MQTT setup](docs/mqtt.md) **before starting the
-broker**: replace the public example login (`mosquitto` / `mosquitto-mqtt`)
-and provide TLS certificates. Skip this step when
-using openHAB alone or an external broker.
+broker**. Only inactive `mosquitto.conf.example` and `mosquitto.passwd.example`
+templates are included. Create local copies without `.example`, point the local
+configuration's `password_file` at `/mosquitto/config/mosquitto.passwd`, replace
+the public example login (`mosquitto` / `mosquitto-mqtt`), and provide TLS
+certificates. The active files are ignored by Git. Keep existing working broker
+files when updating. Skip this step when using openHAB alone or an external broker.
 
 On Linux, for a new checkout, allow openHAB's configured UID/GID `9001:9001` to write its
 bind-mounted configuration and add-ons directories:

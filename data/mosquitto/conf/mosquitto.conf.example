@@ -6,7 +6,7 @@ persistence_location /mosquitto/data/
 log_dest file /mosquitto/log/mosquitto.log
 
 allow_anonymous false
-password_file /mosquitto/config/mosquitto.passwd
+password_file /mosquitto/config/mosquitto.passwd.example
 
 cafile /mosquitto/config/certs/ca.crt
 certfile /mosquitto/config/certs/server.crt

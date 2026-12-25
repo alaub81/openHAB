@@ -8,6 +8,8 @@ openhab_api_key
 /archive/
 data/openhab/conf/items/thermostat*.items
 /data/openhab/conf/persistence/influxdb.persist
+/data/mosquitto/conf/mosquitto.conf
+/data/mosquitto/conf/mosquitto.passwd
 AGENTS.md
 /backups/
 /.lint-venv/

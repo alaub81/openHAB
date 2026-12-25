@@ -1,14 +1,16 @@
 # Prepare MQTT passwords and TLS
 
 Run these steps from the repository root **before first starting the MQTT broker**.
-The supplied broker rejects anonymous clients and expects a password file plus
-TLS certificates. Existing installations should retain their working accounts
-and certificates.
+The broker templates reject anonymous clients and expect a password file plus
+TLS certificates. Both templates are inactive: a fresh clone must be prepared
+before the broker can start. Existing installations should retain their working
+configuration, accounts and certificates instead of copying the templates again.
 
 ## Example broker account
 
-The repository includes `data/mosquitto/conf/mosquitto.passwd` with this public
-example account:
+The repository includes
+[`mosquitto.passwd.example`](../data/mosquitto/conf/mosquitto.passwd.example)
+with this public example account:
 
 - Username: `mosquitto`
 - Password: `mosquitto-mqtt`
@@ -17,6 +19,37 @@ The password file contains a salted PBKDF2-SHA512 hash generated with
 `mosquitto_passwd`, not the plaintext password. **These credentials are public;
 replace the example password before using the broker in your own installation.**
 The hash does not make a publicly documented password private.
+
+## Create local broker files
+
+For a **new installation only**, copy the two templates to their active names.
+The `-i` option prompts before overwriting an existing file; keep existing
+working files rather than replacing them:
+
+```bash
+cp -i data/mosquitto/conf/mosquitto.conf.example data/mosquitto/conf/mosquitto.conf
+cp -i data/mosquitto/conf/mosquitto.passwd.example data/mosquitto/conf/mosquitto.passwd
+```
+
+In the copied `data/mosquitto/conf/mosquitto.conf`, change the template's
+`password_file /mosquitto/config/mosquitto.passwd.example` line to:
+
+```text
+password_file /mosquitto/config/mosquitto.passwd
+```
+
+The tracked [`mosquitto.conf.example`](../data/mosquitto/conf/mosquitto.conf.example)
+deliberately references the example password file. The active configuration must
+reference your local password file so that the account changes below take effect.
+An `.example` suffix does not disable a password file when `password_file`
+explicitly references it. Do not start the broker using the public example file.
+
+The active `mosquitto.conf` and `mosquitto.passwd` are ignored by Git; the
+`.example` templates stay versioned. Keep a separate backup of your local files.
+During updates, review template changes and apply relevant settings to the local
+configuration without replacing its accounts or certificates. When adopting this
+template layout in an existing checkout, preserve modified broker files outside
+the checkout before pulling the rename, then restore them to their active names.
 
 ## Replace the example password
 
@@ -40,9 +73,9 @@ Use `-c` only when deliberately replacing the entire password file: it overwrite
 all existing accounts. Restart a running broker after account changes during a
 suitable maintenance window.
 
-The example password file is tracked by Git. Keep your deployment password file
-on the host and do not commit real account hashes or overwrite it when updating
-from the repository.
+Only `mosquitto.passwd.example` is tracked by Git. Keep deployment account hashes
+in the ignored local `mosquitto.passwd`; do not commit them or replace the file
+with the public template during updates.
 
 ## Provide certificates
 
@@ -135,9 +168,9 @@ docker compose run --rm --no-deps --user 0 --entrypoint sh mosquitto -ec '
 '
 ```
 
-Generated certificate files and the local `.env` are ignored by Git. Only the
-public example password hash belongs in the tracked `mosquitto.passwd`; do not
-commit deployment password hashes.
+Generated certificate files, the active broker configuration/password file and
+the local `.env` are ignored by Git. Only the public example password hash belongs
+in the tracked `mosquitto.passwd.example`; do not commit deployment password hashes.
 
 ## Start and connect
 
